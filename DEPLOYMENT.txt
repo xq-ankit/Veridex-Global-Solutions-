@@ -1,0 +1,11 @@
+VERIDEX GLOBAL SOLUTIONS — DEPLOYMENT
+
+1. Install Node.js LTS.
+2. Extract the project folder.
+3. Run: npm install
+4. Run: npm run dev (local development)
+5. Run: npm run build (creates dist/)
+6. Deploy the dist/ folder to your chosen static host.
+
+Before launch, verify the legal company name, service list and public contact details.
+The Web3Forms key supplied by the owner is included as a client-side access key.
