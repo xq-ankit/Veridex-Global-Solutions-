@@ -53,10 +53,9 @@ export const leaders = [
   { name: "Tanmay Sarkar", role: "Owner", image: "/images/tanmay-sarkar.webp", alt: "Portrait of Tanmay Sarkar" }
 ];
 
-// EDIT HERE: Add verified public contact details when the company provides them.
-// Keep blank until confirmed; the website does not invent contact information.
+// EDIT HERE: Public business contact details shown on the Contact page.
 export const contact = {
-  email: "",
-  phone: "",
-  address: ""
+  email: "info@veridexglobalsolutions.in",
+  phone: "+91 93300 46033",
+  address: "City Centre, Block G, Room 425, Siliguri, Darjeeling, 734010"
 };

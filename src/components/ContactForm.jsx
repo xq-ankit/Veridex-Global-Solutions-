@@ -73,7 +73,12 @@ export default function ContactForm() {
     }
   };
 
+  if (status === "success") return <div className="form-success" role="status" aria-live="polite"><CheckCircle2 size={34} /><span className="eyebrow">Message received</span><h3>Thank you.</h3><p>Your message has been submitted. The Veridex team will be in touch.</p></div>;
+
   return (
+    <>
+      <div className="form-heading"><span>START A CONVERSATION</span><span className="form-dot" /></div>
+      <h3>Send an enquiry</h3><p className="form-intro">Share your contact details and our team can get in touch.</p>
     <form className="contact-form" onSubmit={submit} noValidate>
       <div className="form-grid">
         <label className="field">
@@ -106,5 +111,6 @@ export default function ContactForm() {
       )}
       <p className="form-privacy">Your details will only be used to respond to your enquiry.</p>
     </form>
+    </>
   );
 }

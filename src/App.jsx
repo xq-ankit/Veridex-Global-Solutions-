@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import ThreeAccent from "./components/ThreeAccent.jsx";
 import ContactForm from "./components/ContactForm.jsx";
+import CareersForm from "./components/CareersForm.jsx";
 import { company, services, leaders, contact } from "./content.js";
 
 const iconMap = { database: Database, workflow: Workflow, files: FileText, headset: Headset };
@@ -14,7 +15,7 @@ const iconMap = { database: Database, workflow: Workflow, files: FileText, heads
 function Brand({ dark }) {
   // EDIT HERE: Update these paths if you replace either supplied logo.
   return (
-    <a className="brand" href="#home" aria-label="Veridex Global Solutions home">
+    <a className="brand" href="/" aria-label="Veridex Global Solutions home">
       <img src={dark ? "/images/veridex-logo-dark.webp" : "/images/veridex-logo-light.webp"} alt="Veridex Global Solutions logo" />
     </a>
   );
@@ -22,14 +23,15 @@ function Brand({ dark }) {
 
 function Header({ dark, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const links = [["About", "#about"], ["Services", "#services"], ["Our approach", "#approach"], ["Leadership", "#leadership"]];
+  const links = [["About", "/#about"], ["Services", "/#services"], ["Our approach", "/#approach"], ["Leadership", "/#leadership"], ["Careers", "/careers"]];
   return (
     <header className="site-header">
+      <div className="site-contact-strip"><div className="contact-strip-inner"><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a><span>{contact.address}</span></div></div>
       <div className="nav-shell">
         <Brand dark={dark} />
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let's talk <ArrowUpRight size={15} /></a>
+          <a className="nav-contact" href="/contact" onClick={() => setMenuOpen(false)}>Contact us <ArrowUpRight size={15} /></a>
         </nav>
         <div className="nav-actions">
           <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${dark ? "light" : "dark"} mode`} title={`Switch to ${dark ? "light" : "dark"} mode`}>
@@ -76,6 +78,30 @@ export default function App() {
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
+
+  const page = window.location.pathname.replace(/\/$/, "") || "/";
+  if (page === "/contact" || page === "/careers") {
+    const careers = page === "/careers";
+    return <div className="app-shell"><Header dark={dark} toggleTheme={() => setDark((value) => !value)} />
+      <main className="standalone-page">
+        <section className={`standalone-hero ${careers ? "careers-hero" : "contact-page-hero"}`}>
+          <div className="container standalone-hero-inner"><span className="eyebrow">{careers ? "Build your future with us" : "We’re here to help"}</span>
+            <h1>{careers ? <>Careers at<br /><em>Veridex.</em></> : <>Let’s start a<br /><em>conversation.</em></>}</h1>
+            <p>{careers ? "Join a detail-focused team supporting businesses with reliable data and back-office services." : "Tell us what your business needs. Our team will be glad to hear from you."}</p>
+          </div>
+        </section>
+        {careers ? <section className="standalone-content careers-content"><div className="container standalone-grid">
+          <aside className="standalone-aside"><span className="eyebrow">Opportunity</span><h2>Accuracy starts<br />with people.</h2><p>We welcome applicants who take pride in careful, consistent work and clear communication.</p>
+            <div className="requirements"><h3>Minimum requirements</h3><ul><li>12th pass</li><li>Typing speed of at least 30 words per minute</li><li>Typing accuracy of at least 85%</li></ul></div>
+          </aside><div className="contact-form-wrap career-form-wrap"><CareersForm /></div>
+        </div></section> : <section className="standalone-content contact-page-content"><div className="container standalone-grid">
+          <aside className="standalone-aside"><span className="eyebrow">Contact details</span><h2>Good work begins<br />with a conversation.</h2><p>Reach the Veridex Global Solutions team directly or send us a message using the form.</p>
+            <div className="contact-detail-list"><a href={`mailto:${contact.email}`}><small>Email</small>{contact.email}</a><a href={`tel:${contact.phone.replace(/\s/g, "")}`}><small>Phone</small>{contact.phone}</a><div><small>Address</small>{contact.address}</div></div>
+          </aside><div className="contact-form-wrap"><ContactForm /></div>
+        </div></section>}
+      </main><footer className="site-footer"><div className="container footer-main"><div className="footer-brand"><Brand dark /><p>Precision in Every Detail.</p></div><div className="footer-nav"><a href="/#about">About</a><a href="/#services">Services</a><a href="/#leadership">Leadership</a><a href="/contact">Contact</a><a href="/careers">Careers</a></div><a className="back-top" href="/">Home <ArrowUpRight size={16} /></a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</span><span>{company.strapline}</span></div></footer>
+    </div>;
+  }
 
   return (
     <div className="app-shell">
@@ -223,33 +249,12 @@ export default function App() {
           </div>
         </section>
 
-        <section className="contact-section" id="contact">
-          <div className="container contact-layout">
-            <div className="contact-copy reveal">
-              <span className="eyebrow">Let's work together</span>
-              <h2>Have a process<br />to <em>move forward?</em></h2>
-              <p>Tell us how we can support your data entry, data processing or business support requirements. We would be pleased to understand your needs.</p>
-              <div className="contact-assurance"><span><ShieldCheck size={18} /></span><div><b>Handled with care.</b><small>Your enquiry is shared with the Veridex team.</small></div></div>
-              {(contact.email || contact.phone || contact.address) && <div className="verified-contact">
-                {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-                {contact.phone && <a href={`tel:${contact.phone}`}>{contact.phone}</a>}
-                {contact.address && <span>{contact.address}</span>}
-              </div>}
-            </div>
-            <div className="contact-form-wrap reveal delay-1">
-              <div className="form-heading"><span>START A CONVERSATION</span><span className="form-dot" /></div>
-              <h3>Send an enquiry</h3>
-              <p>Share your contact details and our team can get in touch.</p>
-              <ContactForm />
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
         <div className="container footer-main">
           <div className="footer-brand"><Brand dark={true} /><p>Precision in Every Detail.</p></div>
-          <div className="footer-nav"><a href="#about">About</a><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div>
+          <div className="footer-nav"><a href="#about">About</a><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#leadership">Leadership</a><a href="/contact">Contact</a><a href="/careers">Careers</a></div>
           <a className="back-top" href="#home">Back to top <ArrowUpRight size={16} /></a>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</span><span>{company.strapline}</span></div>
