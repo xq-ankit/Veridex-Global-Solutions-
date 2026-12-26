@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, AlertCircle, LoaderCircle } from "lucide-react";
 
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY 
+const ACCESS_KEY = import.meta.env.WEB3FORMS_ACCESS_KEY 
 
 // Accepts 10-digit Indian mobile numbers starting 6–9, optionally prefixed by +91 or 0.
 // Spaces and hyphens are allowed as visual separators, then removed before validation.
